@@ -1,0 +1,20 @@
+CREATE DATABASE IF NOT EXISTS exam_app CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE exam_app;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    login VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('user', 'admin') NOT NULL DEFAULT 'user'
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description VARCHAR(500) NOT NULL,
+    author_id INT NOT NULL,
+    FOREIGN KEY (author_id) REFERENCES users(id)
+) ENGINE=InnoDB;
+
+-- Выполнить отдельно после регистрации exam_admin:
+-- UPDATE users SET role = 'admin' WHERE login = 'exam_admin';

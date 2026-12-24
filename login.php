@@ -44,8 +44,8 @@ if (isset($_SESSION['role'])) {
 <?php if ($error): ?><p><?= $error ?></p><?php endif; ?>
 <form method="post">
     <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
-    <p><label>Логин <input name="login" maxlength="50" required></label></p>
-    <p><label>Пароль <input name="password" type="password" required></label></p>
+    <p><label>Логин <input name="login"></label></p>
+    <p><label>Пароль <input name="password" type="password"></label></p>
     <button>Войти</button>
 </form>
 <p><a href="register.php">Регистрация</a></p>
